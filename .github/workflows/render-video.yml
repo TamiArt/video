@@ -1,17 +1,20 @@
 name: Render Remotion video
 
 on:
+  push:
+    branches:
+      - feat/tri-veshchi-sales-funnel-20261208
   workflow_dispatch:
     inputs:
       composition:
         description: "Remotion composition ID"
         required: true
-        default: "MontageWorks"
+        default: "TriVeshchi"
         type: string
       output_name:
         description: "MP4 file name"
         required: true
-        default: "montage-works.mp4"
+        default: "2026-12-08_tri-veshchi-eto-ty_9x16_v01.mp4"
         type: string
 
 permissions:
@@ -24,6 +27,9 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
+    env:
+      COMPOSITION: ${{ inputs.composition || 'TriVeshchi' }}
+      OUTPUT_NAME: ${{ inputs.output_name || '2026-12-08_tri-veshchi-eto-ty_9x16_v01.mp4' }}
     timeout-minutes: 30
     steps:
       - name: Check out repository
@@ -37,27 +43,33 @@ jobs:
       - name: Install FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          sudo apt-get install -y ffmpeg espeak-ng
 
       - name: Install dependencies
         run: npm install
 
+      - name: TypeScript check
+        run: npx tsc --noEmit
+
       - name: Generate test audio assets
         run: node scripts/generate-tone.mjs
 
+      - name: Generate reel narration and music
+        run: node scripts/generate-reel-audio.mjs
+
       - name: Render MP4
-        run: npx remotion render src/index.ts "${{ inputs.composition }}" "out/${{ inputs.output_name }}" --codec h264 --crf 18
+        run: npx remotion render src/index.ts "$COMPOSITION" "out/$OUTPUT_NAME" --codec h264 --crf 18
 
       - name: Verify output metadata
         run: |
-          test -s "out/${{ inputs.output_name }}"
-          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 "out/${{ inputs.output_name }}"
-          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1 "out/${{ inputs.output_name }}"
+          test -s "out/$OUTPUT_NAME"
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 "out/$OUTPUT_NAME"
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1 "out/$OUTPUT_NAME"
 
       - name: Upload rendered video
         uses: actions/upload-artifact@v4
         with:
-          name: remotion-${{ inputs.composition }}-${{ github.run_number }}
-          path: out/${{ inputs.output_name }}
+          name: remotion-${{ env.COMPOSITION }}-${{ github.run_number }}
+          path: out/${{ env.OUTPUT_NAME }}
           if-no-files-found: error
           retention-days: 14
