@@ -37,13 +37,16 @@ jobs:
       - name: Install FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          sudo apt-get install -y ffmpeg espeak
 
       - name: Install dependencies
         run: npm install
 
       - name: Generate test audio assets
         run: node scripts/generate-tone.mjs
+
+      - name: Generate reel narration and music
+        run: node scripts/generate-reel-audio.mjs
 
       - name: Render MP4
         run: npx remotion render src/index.ts "${{ inputs.composition }}" "out/${{ inputs.output_name }}" --codec h264 --crf 18
