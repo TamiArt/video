@@ -25,6 +25,7 @@ npm run dev
 npm run render:test
 npm run doctor
 ./verify-test.ps1
+./verify-test.ps1
 ```
 
 Remotion Studio opens locally (normally http://localhost:3000). The test composition is 1080x1920, 30fps, 150 frames (5 seconds). The render is written to `out/montage-works.mp4`.
