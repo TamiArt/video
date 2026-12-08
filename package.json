@@ -1,0 +1,29 @@
+{
+  "name": "tamiart-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-first vertical video production workspace using Remotion, with HyperFrames as an auxiliary HTML-video tool.",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "studio": "remotion studio src/index.ts",
+    "render:test": "remotion render src/index.ts MontageWorks out/montage-works.mp4",
+    "render": "remotion render src/index.ts",
+    "compositions": "remotion compositions src/index.ts",
+    "doctor": "node scripts/doctor.mjs",
+    "transcribe": "python scripts/transcribe.py"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.411",
+    "@remotion/media-utils": "4.0.411",
+    "remotion": "4.0.411"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.8.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "hyperframes": "latest"
+  }
+}
