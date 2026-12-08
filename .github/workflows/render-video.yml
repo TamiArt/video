@@ -6,12 +6,12 @@ on:
       composition:
         description: "Remotion composition ID"
         required: true
-        default: "MontageWorks"
+        default: "TriVeshchi"
         type: string
       output_name:
         description: "MP4 file name"
         required: true
-        default: "montage-works.mp4"
+        default: "2026-12-08_tri-veshchi-eto-ty_9x16_v01.mp4"
         type: string
 
 permissions:
@@ -37,7 +37,7 @@ jobs:
       - name: Install FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg espeak
+          sudo apt-get install -y ffmpeg espeak-ng
 
       - name: Install dependencies
         run: npm install
