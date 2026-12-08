@@ -4,8 +4,10 @@
   "private": true,
   "description": "Local-first vertical video production workspace using Remotion, with HyperFrames as an auxiliary HTML-video tool.",
   "scripts": {
+    "predev": "node scripts/generate-tone.mjs",
     "dev": "remotion studio src/index.ts",
-    "studio": "remotion studio src/index.ts",
+    "studio": "npm run dev",
+    "prerender:test": "node scripts/generate-tone.mjs",
     "render:test": "remotion render src/index.ts MontageWorks out/montage-works.mp4",
     "render": "remotion render src/index.ts",
     "compositions": "remotion compositions src/index.ts",
@@ -14,7 +16,6 @@
   },
   "dependencies": {
     "@remotion/cli": "4.0.411",
-    "@remotion/media-utils": "4.0.411",
     "remotion": "4.0.411"
   },
   "devDependencies": {
