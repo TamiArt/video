@@ -30,5 +30,6 @@ for (let i = 0; i < samples; i++) {
 }
 
 await mkdir("public", { recursive: true });
+await mkdir("out", { recursive: true });
 await writeFile("public/tone.wav", buffer);
 console.log("Generated public/tone.wav");
