@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 
 export const MontageWorks: React.FC = () => {
   const frame = useCurrentFrame();
@@ -16,6 +16,7 @@ export const MontageWorks: React.FC = () => {
       fontFamily: "Arial, sans-serif",
       overflow: "hidden"
     }}>
+      <Audio src={staticFile("tone.wav")} volume={0.22} />
       <AbsoluteFill style={{
         background: "radial-gradient(circle at 50% 42%, #fffaf2 0%, #f3eee6 58%, #e7ded2 100%)"
       }} />
