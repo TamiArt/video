@@ -116,15 +116,15 @@ export const TriVeshchi: React.FC = () => {
 
       <div style={{
         position: "absolute", left: 275, top: 560, width: 530, height: 530,
-        opacity: mug, transform: `translateY(${(1 - mug) * 38}px) rotate(${(1 - mug) * -5}deg)`,
+        opacity: mug, transform: `translateY(${(1 - mug) * 38 - final * 220}px) scale(${1 - final * 0.28}) rotate(${(1 - mug) * -5}deg)`, transformOrigin: "center top",
       }}><MugSketch progress={mug}/></div>
       <div style={{
         position: "absolute", left: 55, top: 990, width: 460, height: 460,
-        opacity: photo, transform: `translateX(${(1 - photo) * -35}px) rotate(${(1 - photo) * -4}deg)`,
+        opacity: photo, transform: `translateX(${(1 - photo) * -35}px) translateY(${-final * 220}px) scale(${1 - final * 0.28}) rotate(${(1 - photo) * -4}deg)`, transformOrigin: "center top",
       }}><PhotoSketch progress={photo}/></div>
       <div style={{
         position: "absolute", right: 35, top: 1120, width: 420, height: 420,
-        opacity: keepsake, transform: `translateY(${(1 - keepsake) * 42}px) scale(${0.9 + keepsake * 0.1})`,
+        opacity: keepsake, transform: `translateY(${(1 - keepsake) * 42 - final * 220}px) scale(${(0.9 + keepsake * 0.1) * (1 - final * 0.28)})`, transformOrigin: "center top",
       }}><KeepsakeSketch progress={keepsake}/></div>
 
       <div style={{
