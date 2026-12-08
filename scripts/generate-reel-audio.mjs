@@ -47,7 +47,7 @@ await mkdir("public", { recursive: true });
 await writeFile("public/reel-music.wav", music);
 
 const narration = "Тебя можно узнать по трём вещам. Не по одежде. Не по любимой музыке. А по тому, что ты хранишь, хотя другим это может показаться обычным. Любимая чашка. Старая фотография. Маленькая вещь с большой историей. А какие три вещи рассказали бы твою историю? Напиши ТРИ в комментариях — покажу, как превратить их в иллюстрацию.";
-const voice = spawnSync("espeak", ["-v", "ru", "-s", "155", "-p", "48", "-a", "165", "-g", "2", "-w", "public/reel-voice.wav", narration], { stdio: "inherit" });
+const voice = spawnSync("espeak-ng", ["-v", "ru", "-s", "155", "-p", "48", "-a", "165", "-g", "2", "-w", "public/reel-voice.wav", narration], { stdio: "inherit" });
 if (voice.status !== 0) throw new Error("espeak failed; narration was not generated");
 const mix = spawnSync("ffmpeg", [
   "-y", "-i", "public/reel-voice.wav", "-i", "public/reel-music.wav",
