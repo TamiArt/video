@@ -64,12 +64,12 @@ jobs:
         run: |
           test -s "out/$OUTPUT_NAME"
           ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 "out/$OUTPUT_NAME"
-          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1 "out/${{ inputs.output_name }}"
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1 "out/$OUTPUT_NAME"
 
       - name: Upload rendered video
         uses: actions/upload-artifact@v4
         with:
           name: remotion-${{ env.COMPOSITION }}-${{ github.run_number }}
-          path: out/$OUTPUT_NAME
+          path: out/${{ env.OUTPUT_NAME }}
           if-no-files-found: error
           retention-days: 14
