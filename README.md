@@ -1,70 +1,39 @@
 # TamiArt Video
 
-Local-first vertical video production workspace. Remotion is the primary composition/render engine; HyperFrames is included as an auxiliary HTML/CSS-based video workflow.
+Рабочее пространство для регулярного производства вертикальных роликов TamiArt. Репозиторий GitHub — основное место хранения сценариев, ассетов, монтажных проектов и правил. **Для обычной работы не нужно устанавливать программы на компьютер.**
 
-## Requirements
+## Структура производства
 
-- Node.js **22.19+** (HyperFrames requirement; use current Node.js LTS)
-- FFmpeg + FFprobe available on PATH
-- Python 3.10+ for local speech transcription
-- Windows: run `./setup-windows.ps1` from PowerShell after cloning
+- `Исходники/` — отдельная папка каждого выпуска, сценарий, аудио, изображения, проект и черновики.
+- `Стиль и правила/` — визуальный стиль, референсы, шрифты, общая графика, правила монтажа и `Грабли.md`.
+- `Готовые ролики/` — только версии, которые пользователь посмотрел и принял.
+- `src/` — общие переиспользуемые компоненты и композиции Remotion.
+- `AGENTS.md` — обязательный регламент работы для AI-агента.
 
-## First-time setup
+Перед каждым новым выпуском читай `AGENTS.md`, `Стиль и правила/Стиль.md`, `Стиль и правила/Монтаж.md` и `Стиль и правила/Грабли.md`.
 
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-./setup-windows.ps1
-```
+## Облачный рендер без установки на ПК
 
-The setup installs npm dependencies, official Remotion Agent Skills, HyperFrames Agent Skills, and faster-whisper. If Node.js, FFmpeg or Python are missing, the script attempts to install them with winget; reopen PowerShell and rerun the script after each system installation.
+Рендер тестовой композиции выполняется в GitHub Actions:
+1. Открой вкладку **Actions** репозитория.
+2. Выбери workflow **Render Remotion video**.
+3. Нажми **Run workflow**.
+4. После завершения скачай MP4 из **Artifacts** соответствующего запуска.
 
-## Preview and render
+Workflow устанавливает зависимости только во временной среде GitHub Actions. На пользовательский компьютер ничего не устанавливается. Сам MP4 не коммитится автоматически: сначала его нужно посмотреть и принять, затем принятую версию поместить в `Готовые ролики/` (если размер позволяет хранение в Git; иначе зафиксировать ссылку/место хранения в README выпуска).
 
-```bash
-npm run dev
-npm run render:test
-npm run doctor
-./verify-test.ps1
-./verify-test.ps1
-```
+## Технические параметры по умолчанию
 
-Remotion Studio opens locally (normally http://localhost:3000). The test composition is 1080x1920, 30fps, 150 frames (5 seconds). The render is written to `out/montage-works.mp4`.
+- Вертикальный формат 9:16.
+- 1080×1920, 30 fps.
+- Тестовая композиция `MontageWorks`: 150 кадров, 5 секунд.
+- Remotion — основной движок монтажа; HyperFrames — дополнительный инструмент для подходящих HTML/CSS-сцен.
+- Скрипт локальной транскрибации `scripts/transcribe.py` сохранён как вспомогательный инструмент, но не требуется для обычного GitHub-only процесса.
 
-## Speech transcription with word timestamps
+## Правило версий
 
-CPU-first local transcription (no API key, media stays on this computer):
+Имя: `YYYY-MM-DD_короткая-тема_9x16_v01.ext`. После правок создавай v02, v03 и т. д., не перезаписывай предыдущую версию. Черновики не попадают в `Готовые ролики/` без явного подтверждения пользователя.
 
-```bash
-python scripts/transcribe.py public/my-video.mp4 --language ru --model small
-```
+## Хранение
 
-This creates `public/my-video.transcript.json` with segment and word-level start/end times. The first run downloads the selected Whisper model. For faster but less accurate processing use `--model base`; for better accuracy and more RAM/CPU use `--model medium`. If an NVIDIA CUDA environment is correctly configured, use `--device cuda --compute-type float16`.
-
-## HyperFrames
-
-HyperFrames is available as a local CLI dependency. Example:
-
-```bash
-npx hyperframes init hyperframes-work --resolution portrait
-cd hyperframes-work
-npx hyperframes preview
-npx hyperframes render
-```
-
-Use Remotion for reusable React compositions and deterministic timelines; use HyperFrames when an HTML/CSS/JS scene or an agent-friendly HTML timeline is a better fit.
-
-## Agent workflow
-
-For each chat-directed edit:
-1. Inspect the current project and preserve user changes.
-2. Make the requested composition/timeline edits.
-3. Run type checks and render a preview.
-4. Render final MP4 to `out/`.
-5. Verify dimensions, frame rate, duration, codecs and audio stream with `ffprobe`; inspect representative frames and listen to the audio.
-6. Report the changed files and exact output path.
-
-## Notes
-
-- Rendered media in `out/` is intentionally git-ignored; keep source assets and editable compositions in Git.
-- Do not commit private footage, licensed music, credentials, or large generated exports unless explicitly requested.
-- Remotion Agent Skills are installed in `.agents/skills/` by `npx remotion skills add`.
+Сценарии, код, настройки и небольшие исходные ассеты храним в Git. Большие видео, тяжёлые исходники и промежуточные рендеры не добавляем в репозиторий автоматически: используем GitHub Actions Artifacts или отдельно согласованное хранилище. Не добавляй приватные материалы, секреты и файлы с неясными правами использования.
